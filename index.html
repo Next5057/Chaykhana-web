@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чайхана | Название Ресторана</title>
+    
+    <style>
+        /* ======================== 🎨 СТИЛИ CSS ======================== */
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: #fff; /* Белый текст */
+            min-height: 100vh;
+            display: flex; 
+            flex-direction: column;
+            
+            /* --- ФОНОВАЯ КАРТИНКА НА ВСЮ СТРАНИЦУ --- */
+            background-image: url('bg.jpg'); /* Относительный путь */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
+        }
+
+        /* Полупрозрачная накладка на весь фон */
+        .overlay {
+            background: rgba(0, 0, 0, 0.55); 
+            min-height: 100vh;
+            padding: 30px 0;
+            display: flex;
+            justify-content: center; 
+            align-items: flex-start; 
+            flex-grow: 1;
+        }
+
+        /* Основной блок с меню и контактами */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: rgba(20, 20, 20, 0.85);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+            margin-top: 30px; 
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffcc00; 
+            font-size: 2.5em;
+            margin-top: 0;
+        }
+        
+        /* ------------------ СТИЛИ ДЛЯ АККОРДЕОНА ------------------ */
+        
+        /* Стиль для заголовка, который можно нажимать (h2) */
+        .collapsible-header {
+            color: #ffcc00; 
+            border-left: 5px solid #ffcc00;
+            padding-left: 10px;
+            margin-top: 30px;
+            font-size: 1.5em;
+            cursor: pointer; /* Делает его похожим на кнопку */
+            user-select: none;
+            position: relative; /* Для размещения стрелки */
+        }
+
+        /* Стиль для стрелки-индикатора */
+        .indicator {
+            float: right;
+            margin-right: 10px;
+            transition: transform 0.3s;
+            transform: rotate(0deg); /* Начальное состояние: стрелка "вправо" (закрыто) */
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Поворот стрелки, когда список ОТКРЫТ */
+        .open .indicator {
+            transform: rotate(90deg) translateY(-50%); 
+        }
+        
+        /* Скрываемый контент (контейнер со списком) */
+        .content-section {
+            max-height: 1000px; /* Большое значение для "открытого" состояния */
+            overflow: hidden;
+            transition: max-height 0.4s ease-out; /* Эффект плавного открытия/закрытия */
+            padding-top: 5px;
+        }
+        
+        /* Класс, который JS добавляет при закрытии */
+        .content-section.hidden {
+            max-height: 0;
+            padding-top: 0;
+        }
+        
+        /* ------------------ ОБЩИЕ СТИЛИ МЕНЮ ------------------ */
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        li {
+            padding: 12px 10px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            font-size: 1.1em;
+            transition: background 0.3s;
+        }
+        
+        li:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-info {
+            padding: 10px;
+            font-size: 1.1em;
+        }
+        
+        .note {
+            text-align: center;
+            font-style: italic;
+            margin-top: 30px;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="overlay">
+        <div class="container">
+            <h1>Чайхана</h1>
+
+            <h2 id="menuHeader" class="collapsible-header open" onclick="toggleSection('menuContent')">
+                🍽️ Меню <span class="indicator">▶</span>
+            </h2>
+            
+            <div id="menuContent" class="content-section">
+                <ul>
+                    <li>**Плов "Праздничный"** — по-узбекски (500 руб.)</li>
+                    <li>**Казан-кебаб** — из молодой баранины (650 руб.)</li>
+                    <li>**Пироги мясные** — самса с говядиной (120 руб.)</li>
+                    <li>**Лагман** — домашняя лапша с мясом и овощами (400 руб.)</li>
+                    <li>**Зеленый чай** — Самарканд (80 руб.)</li>
+                </ul>
+            </div>
+            
+            <h2 id="contactHeader" class="collapsible-header" onclick="toggleSection('contactContent')">
+                📞 Контакты <span class="indicator">▶</span>
+            </h2>
+            
+            <div id="contactContent" class="content-section hidden">
+                <div class="contact-info">
+                    <p>
+                        **Телефон:** +7 (495) 123-45-67<br>
+                        **Адрес:** ул. Восточная, д. 55<br>
+                        **Instagram:** @chaykhana_vostok
+                    </p>
+                </div>
+            </div>
+
+            <p class="note">
+                (Для самостоятельного добавления и редактирования блюд требуется бэкенд и база данных)
+            </p>
+            
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(contentId) {
+            // 1. Находим элемент контента (список блюд/контактов)
+            const content = document.getElementById(contentId);
+            // 2. Находим заголовок (элемент h2), который находится ПЕРЕД контентом
+            const header = content.previousElementSibling; 
+
+            // 3. Переключаем класс 'hidden' для скрытия/показа контента (плавный эффект)
+            content.classList.toggle('hidden');
+
+            // 4. Переключаем класс 'open' на заголовке для поворота стрелки
+            header.classList.toggle('open');
+        }
+        
+        // Опционально: Если хотите, чтобы раздел "Контакты" был открыт по умолчанию, 
+        // удалите класс "hidden" из div id="contactContent" и класс "open" из h2 id="contactHeader".
+        
+    </script>
+</body>
+</html>
+
